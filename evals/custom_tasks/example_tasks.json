@@ -1,0 +1,90 @@
+[
+  {
+    "id": "task-001",
+    "title": "Add is_palindrome utility function",
+    "description": "Implement a function `is_palindrome(s: str) -> bool` in `src/utils/strings.py` that returns True when the input string (after lowercasing and stripping non-alphanumeric characters) reads the same forwards and backwards. Add at least five unit tests covering edge cases (empty string, single char, mixed case, punctuation, long palindrome).",
+    "repo_url": "https://github.com/example-org/sample-python-repo",
+    "issue_url": "https://github.com/example-org/sample-python-repo/issues/42",
+    "task_type": "feature",
+    "difficulty": "easy",
+    "expected_files_changed": ["src/utils/strings.py", "tests/test_strings.py"],
+    "acceptance_criteria": [
+      "Function `is_palindrome` exists in `src/utils/strings.py`",
+      "Returns True for 'racecar', 'A man a plan a canal Panama', 'Was it a car or a cat I saw'",
+      "Returns False for 'hello', 'world'",
+      "Returns True for empty string and single character",
+      "All new tests pass with pytest"
+    ],
+    "tags": ["utility", "string", "feature"]
+  },
+  {
+    "id": "task-002",
+    "title": "Fix ZeroDivisionError in stats calculator",
+    "description": "The function `calculate_average` in `src/stats.py` raises a `ZeroDivisionError` when passed an empty list. Fix the bug so it returns `None` (or `float('nan')`) for an empty input, and add a regression test.",
+    "repo_url": "https://github.com/example-org/sample-python-repo",
+    "issue_url": "https://github.com/example-org/sample-python-repo/issues/57",
+    "task_type": "bug_fix",
+    "difficulty": "easy",
+    "expected_files_changed": ["src/stats.py", "tests/test_stats.py"],
+    "acceptance_criteria": [
+      "`calculate_average([])` returns None instead of raising ZeroDivisionError",
+      "`calculate_average([1, 2, 3])` still returns 2.0",
+      "Regression test added for empty list case",
+      "No existing tests broken"
+    ],
+    "tags": ["bugfix", "exception-handling", "stats"]
+  },
+  {
+    "id": "task-003",
+    "title": "Refactor config module to use dataclass",
+    "description": "The `src/config.py` file uses a plain dict for configuration. Refactor it to use a `@dataclass` (or `pydantic.BaseModel`) named `AppConfig` with typed fields. All existing consumers of the config dict must continue to work. Add or update tests to cover the new `AppConfig` class.",
+    "repo_url": "https://github.com/example-org/sample-python-repo",
+    "issue_url": "https://github.com/example-org/sample-python-repo/issues/63",
+    "task_type": "refactor",
+    "difficulty": "medium",
+    "expected_files_changed": ["src/config.py", "tests/test_config.py"],
+    "acceptance_criteria": [
+      "`AppConfig` dataclass (or Pydantic model) exists in `src/config.py`",
+      "All existing config keys are present as typed fields with sensible defaults",
+      "Config can be loaded from environment variables",
+      "No type errors reported by mypy",
+      "All existing and new tests pass"
+    ],
+    "tags": ["refactor", "config", "typing", "dataclass"]
+  },
+  {
+    "id": "task-004",
+    "title": "Add retry logic to HTTP client",
+    "description": "The `src/http_client.py` module's `get(url)` function does not retry on transient failures (5xx responses, connection timeouts). Add exponential-backoff retry logic with a configurable maximum of 3 attempts. Use `tenacity` or implement from scratch.",
+    "repo_url": "https://github.com/example-org/sample-python-repo",
+    "issue_url": "https://github.com/example-org/sample-python-repo/issues/78",
+    "task_type": "feature",
+    "difficulty": "medium",
+    "expected_files_changed": ["src/http_client.py", "tests/test_http_client.py"],
+    "acceptance_criteria": [
+      "HTTP 500/502/503 responses trigger a retry (up to 3 total attempts)",
+      "Exponential back-off between retries (1s, 2s, 4s or similar)",
+      "Successful response on 2nd attempt is returned normally",
+      "After 3 failed attempts a custom `MaxRetriesExceededError` is raised",
+      "Tests mock the HTTP layer (no real network calls)"
+    ],
+    "tags": ["feature", "http", "retry", "resilience"]
+  },
+  {
+    "id": "task-005",
+    "title": "Implement LRU cache for expensive computations",
+    "description": "The function `compute_fibonacci(n)` in `src/math_utils.py` is called frequently with the same values and is slow for large `n`. Add an LRU cache (using `functools.lru_cache` or a manual implementation) so repeated calls with the same `n` return instantly. Demonstrate the speedup with a benchmark test.",
+    "repo_url": "https://github.com/example-org/sample-python-repo",
+    "issue_url": "https://github.com/example-org/sample-python-repo/issues/91",
+    "task_type": "performance",
+    "difficulty": "easy",
+    "expected_files_changed": ["src/math_utils.py", "tests/test_math_utils.py"],
+    "acceptance_criteria": [
+      "Second call to `compute_fibonacci(35)` completes in < 1 ms",
+      "Correctness maintained: `compute_fibonacci(10) == 55`",
+      "Cache size capped at 128 entries",
+      "Benchmark / timing assertion added to test suite"
+    ],
+    "tags": ["performance", "caching", "math"]
+  }
+]
