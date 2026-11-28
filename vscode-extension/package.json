@@ -1,0 +1,65 @@
+{
+  "name": "autonomous-coding-agent-vscode",
+  "displayName": "Autonomous Coding Agent",
+  "description": "Trigger Autonomous Coding Agent to solve GitHub issues, generate PRs, and refactor code directly from VS Code.",
+  "version": "0.1.0",
+  "publisher": "autonomous-agent",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "SCM Providers"
+  ],
+  "activationEvents": [
+    "onCommand:autonomousAgent.solveIssue",
+    "onCommand:autonomousAgent.startServer",
+    "onCommand:autonomousAgent.openDashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "autonomousAgent.solveIssue",
+        "title": "Autonomous Agent: Solve GitHub Issue",
+        "category": "Autonomous Agent"
+      },
+      {
+        "command": "autonomousAgent.startServer",
+        "title": "Autonomous Agent: Start Local Server",
+        "category": "Autonomous Agent"
+      },
+      {
+        "command": "autonomousAgent.openDashboard",
+        "title": "Autonomous Agent: Open Web Dashboard",
+        "category": "Autonomous Agent"
+      }
+    ],
+    "configuration": {
+      "title": "Autonomous Agent",
+      "properties": {
+        "autonomousAgent.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:8000",
+          "description": "URL of the Autonomous Agent API Server"
+        },
+        "autonomousAgent.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to the Python interpreter with autonomous-coding-agent installed"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  }
+}
